@@ -1,9 +1,8 @@
-import sqlite3
+import mysql.connector
+from mysql.connector import errorcode
 import time
+import config
 from datetime import datetime
-
-db_file = "local.db"
-nominaly = [10, 20, 50, 100, 200]
 
 def wartosci_dict_to_list(input: dict) -> list:
     output = []
@@ -61,10 +60,11 @@ class Transakcja():
     def commit_to_database(self):
         if(self.was_noted): return
 
-        connection = sqlite3.connect(db_file)
-        cursor = connection.cursor()
+        connection = mysql.connector.connect(**config)
+        cursor = connection.cursor(buffered=True)
+
         command = f"""
-            INSERT INTO historia (id_maszyny, is_wplata, data_czas, '10', '20', '50', '100', '200')
+            INSERT INTO historia (id_maszyny, is_wplata, data_czas, `10`, `20`, `50`, `100`, `200`)
             VALUES ({self._to_sql()})
         """
         cursor.execute(command)
@@ -115,16 +115,17 @@ def remove_zetony(new_zestaw: ZestawZetonow, id_maszyny:int = 1):
     transankcja.commit_to_database()
 
 def _set_zetony_by_machine_id(total: ZestawZetonow, id_maszyny:int = 1):
-    connection = sqlite3.connect(db_file)
-    cursor = connection.cursor()
+    connection = mysql.connector.connect(**config)
+    cursor = connection.cursor(buffered=True)
+    
     command = f"""
         UPDATE maszyny
         SET 
-            '10' = {total[10]},
-            '20' = {total[20]},
-            '50' = {total[50]},
-            '100' = {total[100]},
-            '200' = {total[200]}
+            `10` = {total[10]},
+            `20` = {total[20]},
+            `50` = {total[50]},
+            `100` = {total[100]},
+            `200` = {total[200]}
         WHERE id_maszyny = {id_maszyny}
     """
     cursor.execute(command)
@@ -133,8 +134,9 @@ def _set_zetony_by_machine_id(total: ZestawZetonow, id_maszyny:int = 1):
 
 
 def get_zetony_by_machine_id(id_maszyny) -> ZestawZetonow:
-    connection = sqlite3.connect(db_file)
-    cursor = connection.cursor()
+    connection = mysql.connector.connect(**config)
+    cursor = connection.cursor(buffered=True)
+
     command = f"""
         SELECT *
         FROM maszyny
@@ -150,8 +152,9 @@ def get_zetony_by_machine_id(id_maszyny) -> ZestawZetonow:
     return output
 
 def get_historia() -> list[Transakcja]:
-    connection = sqlite3.connect(db_file)
-    cursor = connection.cursor()
+    connection = mysql.connector.connect(**config)
+    cursor = connection.cursor(buffered=True)
+
     command = """
         SELECT * FROM historia
     """
@@ -168,42 +171,50 @@ def get_historia() -> list[Transakcja]:
     return historia
 
 def init_db():
-    connection = sqlite3.connect(db_file)
-    cursor = connection.cursor()
-    output = cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='maszyny';")
-    if(output.fetchone() == None):
-        #TODO Proceduralna ilość kolumn na podstawie nominałów
+    connection = mysql.connector.connect(**config)
+    
+    cursor = connection.cursor(buffered=True)
+    cursor.execute("""
+        SELECT count(*)
+        FROM information_schema.tables
+        WHERE table_schema = 'Kasyno'
+        AND table_name = 'maszyny';
+    """)
+    if(cursor.fetchone()[0] == 0):
         cursor.execute("""
         CREATE TABLE maszyny(
-            id_maszyny INTEGER PRIMARY KEY AUTOINCREMENT,
-            nazwa TEXT,
-            '10' INT,
-            '20' INT,
-            '50' INT,
-            '100' INT,
-            '200' INT
+            id_maszyny INT AUTO_INCREMENT PRIMARY KEY,
+            nazwa VARCHAR(255),
+            `10` INT,
+            `20` INT,
+            `50` INT,
+            `100` INT,
+            `200` INT
             );
         """)
         cursor.execute("""
         CREATE TABLE historia(
-            id_transakcji INTEGER PRIMARY KEY AUTOINCREMENT,
-            id_maszyny INTEGER,
+            id_transakcji INT AUTO_INCREMENT PRIMARY KEY,
+            id_maszyny INT,
             is_wplata INT,
             data_czas INT,
-            '10' INT,
-            '20' INT,
-            '50' INT,
-            '100' INT,
-            '200' INT
+            `10` INT,
+            `20` INT,
+            `50` INT,
+            `100` INT,
+            `200` INT
             );
         """) #data_czas w Unix Time
         cursor.execute("""
             INSERT INTO maszyny
-            VALUES(1, 'Główny Magazyn', 0, 0, 0, 0, 0);
+            VALUES(1, `Główny Magazyn`, 0, 0, 0, 0, 0);
         """)
         connection.commit()
         connection.close()
         
+nominaly = [10, 20, 50, 100, 200]
+prog_ostrzezen = ZestawZetonow([100, 100, 50, 50, 20]);
+config = config.mysql_connection
 
 if __name__ == "__main__":
     init_db()
