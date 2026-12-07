@@ -10,4 +10,4 @@
 | Organizacja współpracy: | Separacja Frontend/Backend, ze zrozumieniem tego że okazjonalnie problemy mogą nas przerosnąć, więc w porządku jest prosić o pomoc. |
 | Odnośniki: |  [GitLab](https://gitlab.com/Gegrod/inzopr-bog-kam) [LaboChat](https://inzopr-bog-kam.labochat.com/)  |
 
-Uruchomić przez: "python3 ./Żetony.py" w najniższym folderze projektu
+Uruchomić przez: "python3 ./src/Żetony.py" w najniższym folderze projektu
