@@ -147,7 +147,7 @@ class Automaty(QWidget):
             zawartosc_transakcji[n] = self.spinboxy[n].value()
             if zawartosc_transakcji[n] > ilosci[n]:
                 QMessageBox.warning(self, "Błąd", "Nie można usunąć więcej niż już jest")
-                break
+                return
             self.spinboxy[n].setValue(0)
         print(zawartosc_transakcji,"\n",ilosci)
         lista_wartosci = DataManager.wartosci_dict_to_list(zawartosc_transakcji)
