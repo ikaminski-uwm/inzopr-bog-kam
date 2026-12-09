@@ -23,6 +23,7 @@ Kolejność: F07 przed F08, bo dodaje krytyczną funkcjonalność.
 - Powiązanie z architekturą: Funkcja do stworzenia w modelu i widoku.
 - Zależność od drugiej funkcji: F03.
 | Kryterium | Stan początkowy | Działanie | Oczekiwany wynik |
+| :---- | :---- | :---- | :---- |
 | F08-K1 typowy | Użytkonik uruchamia program | Z poziomu interfejsu zmienia ustawienie filtrowania | Po odświeżeniu pokazują się transakcje wykonane w podanym dniu |
 | F08-K2 błędny | Użytkonik uruchamia program | Użytkonik filtruje po dniu którego jeszcze nie było | Komunikat o błędnej dacie |
 | F08-K3 brzegowy | Użytkonik uruchamia program| Użytkownik wprowadza puste pole. | Program po odświeżeniu przestaje filtrować historie i pokazuje wszystkie transakcje |
