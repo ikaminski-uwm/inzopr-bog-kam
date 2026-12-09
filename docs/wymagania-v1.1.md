@@ -8,9 +8,10 @@ Kolejność: F07 przed F08, bo dodaje krytyczną funkcjonalność.
 - Powiązanie z architekturą: Funkcjonalność jest dostępna w modelu, widok musi ją jedynie zaimplementować.
 - Zależność od drugiej funkcji: F01, F02.
 | Kryterium | Stan początkowy | Działanie | Oczekiwany wynik |
+| ---- | ---- | ---- | ---- |
 | F07-K1 typowy | Użytkonik uruchamia program | Zmienia z poziomu interfejsu wyświetlaną maszynę | Ekran interakcji tyczy się teraz wybranej maszyny |
 | F07-K2 błędny | Użytkonik uruchamia program | Użytkonik wybiera maszynę o nieistniejącym id | Wyświetlana maszyna się nie zmienia |
-| F07-K3 brzegowy | Użytkonik uruchamia program| Użytkonik bardzo szybko zmienia maszyny. | Na następnym odświeżeniu program po raz kolejny rysuje zawartość, aby upenić się, że informacje w widoku są zgodne z id, na którym operuje obecnie program |
+| F07-K3 brzegowy | Użytkonik uruchamia program | Użytkonik bardzo szybko zmienia maszyny. | Na następnym odświeżeniu program po raz kolejny rysuje zawartość, aby upenić się, że informacje w widoku są zgodne z id, na którym operuje obecnie program |
 
 
 
@@ -23,7 +24,7 @@ Kolejność: F07 przed F08, bo dodaje krytyczną funkcjonalność.
 - Powiązanie z architekturą: Funkcja do stworzenia w modelu i widoku.
 - Zależność od drugiej funkcji: F03.
 | Kryterium | Stan początkowy | Działanie | Oczekiwany wynik |
-| :---- | :---- | :---- | :---- |
+| ---- | ---- | ---- | ---- |
 | F08-K1 typowy | Użytkonik uruchamia program | Z poziomu interfejsu zmienia ustawienie filtrowania | Po odświeżeniu pokazują się transakcje wykonane w podanym dniu |
 | F08-K2 błędny | Użytkonik uruchamia program | Użytkonik filtruje po dniu którego jeszcze nie było | Komunikat o błędnej dacie |
-| F08-K3 brzegowy | Użytkonik uruchamia program| Użytkownik wprowadza puste pole. | Program po odświeżeniu przestaje filtrować historie i pokazuje wszystkie transakcje |
+| F08-K3 brzegowy | Użytkonik uruchamia program | Użytkownik wprowadza puste pole. | Program po odświeżeniu przestaje filtrować historie i pokazuje wszystkie transakcje |
